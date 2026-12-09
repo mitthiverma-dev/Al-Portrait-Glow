@@ -71,6 +71,15 @@ jobs:
                   targetSdk = 35
                   versionCode = 1
                   versionName = "1.0"
+                        - name: Build Debug APK
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-Portrait-Glow-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          
               }
 
               compileOptions {
